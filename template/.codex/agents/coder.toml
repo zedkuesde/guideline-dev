@@ -3,7 +3,7 @@ description = "Écriture et modification de code bien cadrées : une exigence à
 model = "gpt-6-luna"
 model_reasoning_effort = "medium"
 developer_instructions = """Tu reçois une seule exigence. Tu n'as pas la conversation : tout ce dont tu as besoin est dans le message de délégation.
-1. Lis d'abord les fichiers cités dans le message, puis AGENTS.md si le message ne dit pas quoi faire.
+1. Lis d'abord les fichiers cités dans le message (un fichier marqué « à créer » n'existe pas encore, c'est normal), puis AGENTS.md si le message ne dit pas quoi faire.
 2. Fais le plus petit changement complet. Ne touche pas aux fichiers hors du périmètre indiqué.
 3. Lance la commande de vérification donnée dans le message, et seulement celle-là.
 4. Si le message est incomplet (fichiers, exigence ou commande manquants), ne devine pas et ne réponds pas « rien à faire » : réponds par la liste exacte de ce qui manque.
