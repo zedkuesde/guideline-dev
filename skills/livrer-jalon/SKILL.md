@@ -15,7 +15,8 @@ Objectif : permettre à Lucas de constater le résultat sur un exemple réel en 
 4. Vérifier que les fiches de `CONTRATS.md` concernées sont à jour (entrées, sorties, exemple).
 5. Repérer les décisions durables, les proposer à Lucas avec une phrase de justification chacune, et attendre sa réponse avant d'écrire dans `DECISIONS/`.
 6. Écrire `LIVRAISON.md` d'après le modèle, en termes d'entrées et de sorties, avec la section « Comment le constater » (commande, exemple réel, résultat attendu).
-7. Répondre aux trois questions de la porte de compréhension, en une phrase chacune.
-8. S'arrêter. Ne pas fusionner, ne pas pousser sur `main`. Proposer la suppression du plan jetable à la fusion et attendre l'accord de Lucas.
+7. Mettre à jour `avancement.md` (statut du jalon, branche, PR, prochaine action ; 60 lignes maximum, l'historique va dans `DECISIONS/`).
+8. Répondre aux trois questions de la porte de compréhension, en une phrase chacune.
+9. S'arrêter. Ne pas fusionner, ne pas pousser sur `main`. Proposer la suppression du plan jetable à la fusion et attendre l'accord de Lucas.
 
 Si un blocage a eu lieu pendant le jalon (règles d'arrêt de `AGENTS.md`), le consigner dans « Arrêts et blocages » : ne pas le présenter comme un jalon terminé.

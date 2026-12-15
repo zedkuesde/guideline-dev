@@ -60,4 +60,4 @@ Seuils de départ, à ajuster après les premiers jalons.
 
 ## Fin de jalon
 
-Lancer `python3 scripts/verifier_perimetre.py plans/PLAN-Jx.md`, puis le sous-agent `reviewer` sur le diff. Écrire `LIVRAISON.md` d'après le modèle (sorties réelles des vérifications, écarts, avis du relecteur) et s'arrêter. Lucas constate le résultat sur l'exemple réel avant toute fusion.
+Lancer `python3 scripts/verifier_perimetre.py plans/PLAN-Jx.md`, puis le sous-agent `reviewer` sur le diff. Écrire `LIVRAISON.md` d'après le modèle (sorties réelles des vérifications, écarts, avis du relecteur), mettre à jour `avancement.md` (statut, branche, PR, prochaine action) et s'arrêter. Lucas constate le résultat sur l'exemple réel avant toute fusion.
