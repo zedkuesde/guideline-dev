@@ -20,6 +20,7 @@ copier() { # copie chaque fichier de $1 vers $2 s'il n'existe pas déjà
 
 copier "$src/template" "$dest"
 copier "$src/skills" "$dest/.agents/skills"
+copier "$src/prompts" "$dest/prompts"
 
 # .env local pour la revue externe : créé depuis .env.example, jamais versionné.
 if [ ! -e "$dest/.env" ]; then

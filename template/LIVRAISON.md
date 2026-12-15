@@ -32,6 +32,7 @@ Coller la fin de la sortie réelle de chaque commande, pas un résumé.
 
 - Sortie de `verifier_perimetre.py` : ...
 - Avis de `reviewer` (BLOQUANT, HORS PLAN, DETTE) : ...
+- Avis externe (`revue_externe.py diff`) : ...
 
 ## Arrêts et blocages
 
@@ -50,3 +51,17 @@ Trois questions auxquelles Lucas doit pouvoir répondre en une phrase chacune, a
 1. Qu'est-ce que ce jalon permet de faire de nouveau ?
 2. Qu'est-ce qui pourrait casser, et comment le saurait-on ?
 3. Qu'est-ce qui a failli entrer dans le jalon et en a été écarté ?
+
+## Revue de Lucas
+
+Laissé vide par l'agent. Rempli par Lucas, à la main ou avec le compagnon de validation, d'après `prompts/checklist-revue.md`.
+
+- Résultat : validée | corrections | en attente
+- Réponses aux étapes de revue : ...
+- Corrections demandées (gravité : bloquant | majeur | cosmétique) : ...
+
+| Mesure | Valeur |
+|---|---|
+| Minutes passées à valider | |
+| Nombre de corrections demandées | |
+| Dont bloquantes | |
