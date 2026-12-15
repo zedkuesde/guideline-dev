@@ -26,7 +26,8 @@ Fichier relu et validé par Lucas. Court par construction : n'y mettre que ce qu
 ## Façon de travailler
 
 - Un seul jalon par session, sur une branche dédiée, avec un commit propre avant de commencer. Lire `PITCH.md`, `CONTRATS.md` et le jalon courant avant tout plan.
-- Écrire le plan dans `plans/`. Avant de coder, demander l'avis du sous-agent `plan_checker`, joindre son avis au plan, puis attendre la validation de Lucas.
+- Écrire le plan dans `plans/`. Avant de coder, demander l'avis du sous-agent `plan_checker` puis l'avis externe (`python3 scripts/revue_externe.py plan plans/PLAN-Jx.md`, autre famille de modèle), joindre les deux avis au plan, puis attendre la validation de Lucas.
+- Si `revue_externe.py` échoue (clé, crédits, réseau refusé), le dire à Lucas avec le message exact. Ne jamais simuler cet avis ni passer sans le signaler.
 - Ne prendre qu'une exigence à la fois dans `FEUILLE_DE_ROUTE.json`, puis passer à la suivante sans s'arrêter, jusqu'à la fin du jalon (sauf règle d'arrêt).
 - Sous-agents de `.codex/agents/` : `plan_checker` avant de coder, `reviewer` en fin de jalon. Les autres seulement si Lucas le demande.
 
@@ -52,7 +53,7 @@ Seuils de départ, à ajuster après les premiers jalons.
 
 - Toujours : lancer les tests avant de déclarer une exigence terminée ; mettre à jour `CONTRATS.md` si une entrée ou une sortie change.
 - Demander d'abord : nouvelle dépendance, nouveau module ou sous-système absent de `PITCH.md` et de la feuille de route, changement d'une règle qui figure dans `DECISIONS/`, toute suppression de fichier ou de données.
-- Jamais : modifier le hors-périmètre de `PITCH.md`, fusionner ou pousser sur `main` sans validation de Lucas.
+- Jamais : modifier le hors-périmètre de `PITCH.md`, fusionner ou pousser sur `main` sans validation de Lucas, lire, afficher ou modifier `.env`.
 
 ## Journal de décisions
 
@@ -60,4 +61,4 @@ Seuils de départ, à ajuster après les premiers jalons.
 
 ## Fin de jalon
 
-Lancer `python3 scripts/verifier_perimetre.py plans/PLAN-Jx.md`, puis le sous-agent `reviewer` sur le diff. Écrire `LIVRAISON.md` d'après le modèle (sorties réelles des vérifications, écarts, avis du relecteur), mettre à jour `avancement.md` (statut, branche, PR, prochaine action) et s'arrêter. Lucas constate le résultat sur l'exemple réel avant toute fusion.
+Lancer `python3 scripts/verifier_perimetre.py plans/PLAN-Jx.md`, puis le sous-agent `reviewer` sur le diff et l'avis externe (`python3 scripts/revue_externe.py diff plans/PLAN-Jx.md`). Écrire `LIVRAISON.md` d'après le modèle (sorties réelles des vérifications, écarts, avis des deux relecteurs), mettre à jour `avancement.md` (statut, branche, PR, prochaine action) et s'arrêter. Lucas constate le résultat sur l'exemple réel avant toute fusion.
