@@ -30,6 +30,13 @@ Fichier relu et validé par Lucas. Court par construction : n'y mettre que ce qu
 - Ne prendre qu'une exigence à la fois dans `FEUILLE_DE_ROUTE.json`.
 - Sous-agents de `.codex/agents/` : `plan_checker` avant de coder, `reviewer` en fin de jalon. Les autres seulement si Lucas le demande.
 
+## Délégation à un sous-agent
+
+- Un sous-agent ne voit pas la conversation. Le message de délégation contient toujours : l'exigence (identifiant et phrase), les fichiers à lire et à modifier, les contrats concernés, la commande de vérification exacte, et ce qui est interdit (autres fichiers, vrais fichiers de la plateforme).
+- Ne pas déléguer ce qui se règle en quelques lignes soi-même.
+- Si un sous-agent échoue ou ne change rien, ne pas relancer à l'identique : corriger d'abord le message. Après deux échecs sur la même exigence, s'arrêter et citer l'erreur mot pour mot.
+- Lancer les tests ciblés seulement. La suite complète se lance une fois, avant la livraison.
+
 ## Règles d'arrêt
 
 Seuils de départ, à ajuster après les premiers jalons.
