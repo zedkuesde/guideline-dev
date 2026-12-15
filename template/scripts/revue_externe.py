@@ -21,7 +21,7 @@ import urllib.request
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 URL = os.environ.get("OPENROUTER_URL", "https://openrouter.ai/api/v1/chat/completions")
 MAX_CHARS = 60_000
-MAX_TOKENS = 3000
+MAX_TOKENS = int(os.environ.get("REVIEW_MAX_TOKENS", "8000"))
 
 CONSIGNES = {
     "cadrage": (
@@ -117,12 +117,16 @@ def appeler(modele, consigne, texte):
     cle = os.environ.get("OPENROUTER_API_KEY", "")
     if not cle:
         erreur("clé absente : renseigner OPENROUTER_API_KEY dans .env (voir .env.example).", 2)
-    corps = json.dumps({
+    requete_json = {
         "model": modele,
         "max_tokens": MAX_TOKENS,
         "messages": [{"role": "system", "content": consigne},
                      {"role": "user", "content": texte}],
-    }).encode("utf-8")
+    }
+    effort = os.environ.get("REVIEW_REASONING", "low")
+    if effort != "off":
+        requete_json["reasoning"] = {"effort": effort}
+    corps = json.dumps(requete_json).encode("utf-8")
     requete = urllib.request.Request(URL, corps, {
         "Authorization": "Bearer " + cle, "Content-Type": "application/json"})
     try:
@@ -153,6 +157,10 @@ def main():
         print(data["choices"][0]["message"]["content"])
     except (KeyError, IndexError, TypeError):
         erreur(f"réponse inattendue : {json.dumps(data)[:500]}")
+    if data["choices"][0].get("finish_reason") == "length":
+        print("revue_externe : ATTENTION, réponse coupée par la limite de tokens "
+              f"({MAX_TOKENS}). Relancer avec REVIEW_MAX_TOKENS plus grand dans .env.",
+              file=sys.stderr)
     u = data.get("usage") or {}
     print(f"revue_externe : modèle={data.get('model', modele)} "
           f"tokens_entrée={u.get('prompt_tokens')} tokens_sortie={u.get('completion_tokens')} "
