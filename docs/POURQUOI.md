@@ -17,9 +17,22 @@ Choix et sources. Le rapport complet (« Méthode de développement assisté et 
 | Arrêt si le même échec persiste après 3 modifications | Détecteur de boucle réelle dans un exemple de CI (3 déclenchements sur 40 exécutions, tous de vraies boucles) ; seuils présentés comme points de départ | [Doom Loop, Encyclopedia of Agentic Coding Patterns](https://www.aipatternbook.com/doom-loop) |
 | Plafond de cycles par exigence (8) | Recommandations de 8 à 12 tours pour la correction de bugs ; source de praticien, pas un standard | [LLM CFO, contrôle des coûts](https://llmcfo.com/research/coding-agent-cost-control) |
 | Relecteur en session neuve | Une relecture dans une session séparée détecte un peu mieux les erreurs injectées (F1 28,6 % contre 24,6 % pour une relecture dans la même session), donc un filtre modeste | [Cross-Context Review](https://arxiv.org/html/2603.12123v1) |
+| Avis externe par un modèle d'une autre famille (`scripts/revue_externe.py`) | Hypothèse de travail : un relecteur d'une autre famille partage moins d'angles morts avec l'agent de code. Non mesuré ici ; à évaluer sur les premiers jalons (points BLOQUANT que seul l'avis externe a trouvés) | Aucune source mesurée |
+| Sous-agents dans `.codex/agents/` du projet | Projet autonome : le dossier de projet prime sur `~/.codex/agents/` et n'est chargé que dans un projet de confiance | [Codex, configuration](https://learn.chatgpt.com/docs/config-file/config-basic) |
 | Constat humain sur exemple réel, résultat des commandes collé tel quel | Un agent qui juge son propre travail déclare une amélioration à chaque cycle alors que 56 % des cycles n'en apportaient aucune (préprint, une seule configuration) | [Agent loops et stagnation](https://arxiv.org/pdf/2607.25152v1) |
 | Script de périmètre déterministe | Vérification externe plutôt qu'un avis d'IA | Même source que ci-dessus |
 
 Les règles de `decouper-jalons` (3 à 7 exigences, J0, J1 en tranche fine) sont des heuristiques de travail, pas des résultats publiés. Le traitement d'une exigence à la fois s'appuie sur le harnais Anthropic cité plus haut.
 
-Non testé : les skills et les prompts n'ont pas encore été exécutés dans Codex. À essayer sur un projet réel et à ajuster.
+## Limites des preuves sur le développement piloté par les specs
+
+Le principe (spécifier avant de coder, avec une validation humaine) est largement adopté, mais ses bénéfices sont peu mesurés :
+
+- Une étude observationnelle de 88 052 pull requests ne trouve pas de baisse des défauts liée aux artefacts de spec ; elle mesure surtout des tickets liés, pas des outils de spec, et les spécifications y reflètent la complexité des tâches : [Hill, ESEM 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84).
+- Une comparaison appariée de 296 tâches de benchmark trouve +9,2 points de réussite aux tests pour un processus de type Spec Kit contre un prompt unique, sur de petits exercices et avec une spec générée par un modèle : [Specify First, Code Later](https://iscap.us/proceedings/2026/pdf/6729.pdf).
+
+Ce noyau est donc une hypothèse à tester sur de vrais jalons (corrections par jalon, temps de validation, coût, défauts trouvés au constat), pas une méthode validée.
+
+## Non testé
+
+Les skills et les prompts n'ont pas encore été exécutés dans Codex. `revue_externe.py` et `bootstrap.sh` ont été testés sur un dossier d'essai et contre un faux serveur, pas encore avec la vraie API OpenRouter. À essayer sur un projet réel et à ajuster.
