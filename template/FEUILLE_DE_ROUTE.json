@@ -1,0 +1,26 @@
+{
+  "_consignes": [
+    "Toutes les exigences commencent avec passes=false.",
+    "Un agent ne modifie que le champ passes, uniquement après avoir exécuté la vérification indiquée et constaté son résultat.",
+    "Ne jamais reformuler, supprimer ou ajouter une exigence sans validation de Lucas.",
+    "Une exigence par session. Toute exigence hors de ce fichier est hors-périmètre."
+  ],
+  "projet": "[nom du projet]",
+  "jalons": [
+    {
+      "id": "J1",
+      "titre": "[À TRANCHER]",
+      "objectif": "[À TRANCHER] une phrase observable",
+      "statut": "a_faire",
+      "exigences": [
+        {
+          "id": "J1-01",
+          "description": "[À TRANCHER] comportement vérifiable",
+          "verification": "[À TRANCHER] commande de test ou scénario manuel exact",
+          "contrat": "C-01",
+          "passes": false
+        }
+      ]
+    }
+  ]
+}

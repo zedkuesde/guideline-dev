@@ -1,0 +1,17 @@
+# Pourquoi ce noyau
+
+Choix et sources. Le rapport complet (« Méthode de développement assisté et protocole d'évaluation ») a été partagé dans la conversation et peut être ajouté ici après validation.
+
+| Choix | Raison | Source |
+|---|---|---|
+| `AGENTS.md` court, sans contenu déductible du code | Les fichiers de contexte générés par LLM n'aident pas et augmentent le coût d'environ 20 % | [Étude ICLR sur AGENTS.md](https://arxiv.org/pdf/2602.11988) |
+| Six zones d'une bonne spec : commandes, tests, structure, style, Git, garde-fous | Cadre repris pour décider ce qui va dans `AGENTS.md` | [Addy Osmani, bonnes specs](https://addyosmani.com/blog/good-spec/) |
+| `PITCH.md` : problème, appétit, solution, pièges, hors-périmètre | Format du pitch de Shape Up | [Shape Up, chapitre 6](https://basecamp.com/shapeup/1.5-chapter-06) |
+| Journal de décisions avec confirmation humaine | Les ADR donnent à l'agent la raison des choix, à condition d'être maintenus | [Andrew Connell, ADR pour agents](https://www.andrewconnell.com/articles/architecture-decision-records-ai-agents/index.md) |
+| Feuille de route en JSON, tout à `false`, une exigence par session | Évite l'abandon prématuré et la réécriture des exigences | [Anthropic, harnais pour agents longs](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) |
+| Porte de compréhension en fin de jalon | Dette de compréhension et perte d'apprentissage quand on délègue sans relire | [Anthropic, étude sur les compétences](https://www.anthropic.com/research/AI-assistance-coding-skills) |
+| Carte des modules avec entrées et sorties | Rendre la structure visible | [Modèle C4](https://c4model.com/introduction) |
+| Skills au format `SKILL.md` | Format Codex | [Codex skills](https://developers.openai.com/codex/skills) |
+| Claude Code lit `AGENTS.md` à défaut de `CLAUDE.md` | Compatibilité multi-agents | [Docs Claude Code](https://code.claude.com/docs/en/memory) |
+
+Non testé : les skills n'ont pas encore été exécutées dans Codex. À essayer sur un projet réel et à ajuster.
