@@ -5,7 +5,8 @@ Noyau de documents et skills pour cadrer et piloter un projet développé avec u
 ## Contenu
 
 - `template/` : les documents à copier à la racine d'un nouveau projet.
-- `skills/` : deux skills au format Codex (`SKILL.md`), à copier dans `.agents/skills/` du projet, ou à coller comme prompt dans n'importe quel assistant.
+- `skills/` : quatre skills au format Codex (`SKILL.md`), à copier dans `.agents/skills/` du projet, ou à coller comme prompt dans n'importe quel assistant.
+- `prompts/` : prompts courts pour lancer ou reprendre un jalon avec l'agent de code.
 - `docs/POURQUOI.md` : justification des choix et sources.
 
 ## Les six fichiers du noyau
@@ -21,13 +22,20 @@ Noyau de documents et skills pour cadrer et piloter un projet développé avec u
 
 Un septième élément est jetable : `plans/PLAN-*.md`, écrit avant chaque jalon, relu par Lucas, supprimé à la fusion.
 
+## Deux agents, trois rôles
+
+- Agent A (assistant de discussion) : cadre le projet et rédige le noyau avec les skills `cadrer-projet`, `rediger-agents-md` et `decouper-jalons`.
+- Agent B (agent de code, par exemple Codex) : réalise un jalon à la fois à partir des fichiers, lancé par `prompts/lancement-jalon.md`, et clôt avec `livrer-jalon`.
+- Lucas : décide, relit `PITCH.md`, `AGENTS.md` et `LIVRAISON.md`, valide chaque plan.
+
 ## Démarrer un projet
 
 1. Copier le contenu de `template/` à la racine du projet, et `skills/` dans `.agents/skills/`.
-2. Lancer la skill `cadrer-projet` (ou coller son contenu dans l'assistant) : il interroge Lucas et remplit `PITCH.md`, `CONTRATS.md`, `FEUILLE_DE_ROUTE.json`.
-3. Relire `PITCH.md` et `AGENTS.md` en entier. Résoudre tous les `[À TRANCHER]`.
-4. Un jalon par session : l'agent lit le noyau, écrit un plan dans `plans/`, Lucas le valide, l'agent code une exigence à la fois.
-5. En fin de jalon, skill `livrer-jalon` : `LIVRAISON.md`, décisions proposées, porte de compréhension. Lucas valide avant fusion.
+2. Avec l'agent A, lancer `cadrer-projet` (ou coller son contenu dans l'assistant) : il interroge Lucas et remplit `PITCH.md` et `CONTRATS.md`.
+3. Lancer `decouper-jalons` pour remplir `FEUILLE_DE_ROUTE.json`, puis `rediger-agents-md` pour `AGENTS.md`.
+4. Relire `PITCH.md` et `AGENTS.md` en entier. Résoudre tous les `[À TRANCHER]`.
+5. Un jalon par session : coller `prompts/lancement-jalon.md` dans une session neuve de l'agent B. Il lit le noyau, écrit un plan dans `plans/`, Lucas le valide, l'agent code une exigence à la fois. En cas de problème, `prompts/reprise-jalon.md`.
+6. En fin de jalon, skill `livrer-jalon` : `LIVRAISON.md`, décisions proposées, porte de compréhension. Lucas valide avant fusion.
 
 ## Compatibilité
 

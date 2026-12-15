@@ -14,4 +14,6 @@ Choix et sources. Le rapport complet (« Méthode de développement assisté et 
 | Skills au format `SKILL.md` | Format Codex | [Codex skills](https://developers.openai.com/codex/skills) |
 | Claude Code lit `AGENTS.md` à défaut de `CLAUDE.md` | Compatibilité multi-agents | [Docs Claude Code](https://code.claude.com/docs/en/memory) |
 
-Non testé : les skills n'ont pas encore été exécutées dans Codex. À essayer sur un projet réel et à ajuster.
+Les règles de `decouper-jalons` (3 à 7 exigences, J0, J1 en tranche fine) sont des heuristiques de travail, pas des résultats publiés. Le traitement d'une exigence à la fois s'appuie sur le harnais Anthropic cité plus haut.
+
+Non testé : les skills et les prompts n'ont pas encore été exécutés dans Codex. À essayer sur un projet réel et à ajuster.
