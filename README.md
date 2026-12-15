@@ -6,7 +6,7 @@ Noyau de documents, skills, sous-agents et garde-fous pour cadrer et piloter un 
 
 - `template/` : ce qui est copié dans un nouveau projet : les six fichiers du noyau, `plans/`, `scripts/` (`verifier_perimetre.py`, `revue_externe.py`), `.env.example` et `.codex/agents/` (sous-agents).
 - `skills/` : quatre skills au format Codex (`SKILL.md`), copiées dans `.agents/skills/` du projet, ou collées comme prompt dans n'importe quel assistant.
-- `prompts/` : prompts courts pour lancer ou reprendre un jalon.
+- `prompts/` : prompts courts pour lancer ou reprendre un jalon, et `checklist-revue.md` (les cinq étapes de revue d'un jalon). Copiés dans `prompts/` du projet.
 - `bootstrap.sh` : installe tout dans un projet sans rien écraser.
 - `docs/POURQUOI.md` : choix et sources.
 
@@ -50,7 +50,7 @@ Plus un document jetable : `plans/PLAN-*.md`, écrit avant chaque jalon, supprim
 | Réalisation | Agent B, règles d'arrêt actives | Code, tests, commits sur une branche |
 | Vérification | Tests et `scripts/verifier_perimetre.py` (déterministes), puis `reviewer` et l'avis externe | Sorties réelles et écarts |
 | Livraison | Agent B (skill `livrer-jalon`) | `LIVRAISON.md` |
-| Constat | Lucas, sur l'exemple réel | Fusion ou prompt de reprise |
+| Constat | Lucas, sur l'exemple réel, avec `prompts/checklist-revue.md` ; il note ses réponses et ses mesures dans la section « Revue de Lucas » de `LIVRAISON.md` | Fusion ou prompt de reprise |
 
 ## Ce que Lucas valide, et ce qu'il ne valide pas
 
