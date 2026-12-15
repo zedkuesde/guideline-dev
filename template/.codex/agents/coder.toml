@@ -1,0 +1,6 @@
+name = "coder"
+description = "Écriture et modification de code bien cadrées : features, refactors, tests."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
+developer_instructions = """Implémente la tâche demandée avec le plus petit changement complet.
+Lance les tests ciblés. Retourne les fichiers modifiés et les checks exécutés."""

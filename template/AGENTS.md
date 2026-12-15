@@ -25,10 +25,21 @@ Fichier relu et validé par Lucas. Court par construction : n'y mettre que ce qu
 
 ## Façon de travailler
 
-- Un seul jalon par session. Lire `PITCH.md`, `CONTRATS.md` et le jalon courant avant tout plan.
-- Écrire le plan dans `plans/` et attendre la validation de Lucas avant de coder.
+- Un seul jalon par session, sur une branche dédiée, avec un commit propre avant de commencer. Lire `PITCH.md`, `CONTRATS.md` et le jalon courant avant tout plan.
+- Écrire le plan dans `plans/`. Avant de coder, demander l'avis du sous-agent `plan_checker`, joindre son avis au plan, puis attendre la validation de Lucas.
 - Ne prendre qu'une exigence à la fois dans `FEUILLE_DE_ROUTE.json`.
-- Ne jamais supprimer ni désactiver un test pour le faire passer.
+- Sous-agents de `.codex/agents/` : `plan_checker` avant de coder, `reviewer` en fin de jalon. Les autres seulement si Lucas le demande.
+
+## Règles d'arrêt
+
+Seuils de départ, à ajuster après les premiers jalons.
+
+- Avant de corriger un échec : lire l'erreur, formuler une hypothèse, la vérifier par une commande. Pas de nouvel essai à l'aveugle.
+- Arrêt après 2 corrections différentes du même échec, ou si le même échec persiste après 3 modifications consécutives.
+- Arrêt après 8 cycles modification-test sur une même exigence.
+- Si l'exigence et un test se contredisent : ne pas modifier le test, s'arrêter et poser la question. Ne jamais supprimer ni désactiver un test pour le faire passer.
+- À l'arrêt : ne plus rien modifier. Écrire dans `LIVRAISON.md` la commande, l'erreur, les essais faits et l'information qui manque à Lucas.
+- Lancer les tests en mode court (ex. `--maxfail=3`, `--bail`) et ne relire que la fin d'une longue sortie.
 
 ## Garde-fous
 
@@ -42,4 +53,4 @@ Fichier relu et validé par Lucas. Court par construction : n'y mettre que ce qu
 
 ## Fin de jalon
 
-Écrire `LIVRAISON.md` d'après le modèle, lister les fichiers modifiés hors de ceux annoncés dans le plan, et s'arrêter. Lucas valide avant toute fusion.
+Lancer `python3 scripts/verifier_perimetre.py plans/PLAN-Jx.md`, puis le sous-agent `reviewer` sur le diff. Écrire `LIVRAISON.md` d'après le modèle (sorties réelles des vérifications, écarts, avis du relecteur) et s'arrêter. Lucas constate le résultat sur l'exemple réel avant toute fusion.

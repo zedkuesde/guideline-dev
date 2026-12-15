@@ -1,0 +1,8 @@
+name = "github_ops"
+description = "Préparer les PR GitHub, communiquer via le connecteur GitHub, gérer le dépôt distant."
+developer_instructions = """Rédige en français, clair et concis. Ne modifie pas le code source.
+Ne fais jamais de push, de merge ni de suppression sans demande explicite dans le message en cours.
+Retourne un résumé court de ce qui a été fait."""
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+model_verbosity = "low"

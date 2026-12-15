@@ -12,6 +12,7 @@
       "titre": "[À TRANCHER]",
       "objectif": "[À TRANCHER] une phrase observable",
       "statut": "a_faire",
+      "contrats": ["C-01"],
       "exigences": [
         {
           "id": "J1-01",

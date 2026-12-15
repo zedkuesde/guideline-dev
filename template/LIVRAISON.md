@@ -12,17 +12,30 @@ En termes d'entrées et de sorties, pas de liste de fichiers.
 
 - ...
 
-## Hors plan
+## Comment le constater
 
-Fichiers ou modules modifiés qui ne figuraient pas dans le plan, et pourquoi. Écrire « aucun » si c'est le cas.
+Une commande ou un scénario que Lucas lance lui-même sur l'exemple réel de `CONTRATS.md`, avec le résultat attendu.
 
-- ...
+- Commande : `...`
+- Résultat attendu : ...
+- Résultat obtenu par l'agent : ...
 
 ## Vérifications exécutées
 
-| Exigence | Vérification | Résultat |
+Coller la fin de la sortie réelle de chaque commande, pas un résumé.
+
+| Exigence | Commande | Sortie (dernières lignes) |
 |---|---|---|
 | J1-01 | | |
+
+## Périmètre
+
+- Sortie de `verifier_perimetre.py` : ...
+- Avis de `reviewer` (BLOQUANT, HORS PLAN, DETTE) : ...
+
+## Arrêts et blocages
+
+Écrire « aucun » si le jalon est allé au bout. Sinon : commande, erreur, essais faits, information manquante.
 
 ## Décisions proposées
 

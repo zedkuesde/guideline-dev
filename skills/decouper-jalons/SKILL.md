@@ -18,11 +18,14 @@ Entrées : `PITCH.md` (MVP, hors-périmètre) et `CONTRATS.md` (fiches). Sortie 
 7. Une fiche de `CONTRATS.md` doit être couverte par au moins une exigence. Une exigence sans fiche signale soit une fiche manquante, soit un élément hors-périmètre.
 8. Deux jalons qui touchent les mêmes fichiers ne se lancent pas en parallèle. Pour deux jalons en parallèle, vérifier que leurs fiches de contrats sont disjointes.
 9. Rien de ce qui figure dans le hors-périmètre de `PITCH.md` n'apparaît dans une exigence.
+10. Chaque jalon liste ses fiches dans le champ `contrats` de `FEUILLE_DE_ROUTE.json`. C'est ce qui permet de savoir, avant de lancer, quelles fonctions il touche.
 
 ## Déroulé
 
 1. Lister les fiches du MVP et leurs dépendances d'après la carte de `CONTRATS.md`.
-2. Proposer J0, puis J1, puis les suivants. Présenter à Lucas un tableau : jalon, résultat observable, exigences, fiches couvertes.
+2. Proposer J0, puis J1, puis les suivants. Présenter à Lucas, pour chaque jalon, une vue en deux parties :
+   - un tableau des fonctions touchées (fiche, nom, entrées, sorties, nouvelle ou modifiée), construit à partir de `CONTRATS.md` sans le recopier dans un fichier ;
+   - la carte de `CONTRATS.md` avec les fiches du jalon mises en évidence, et le résultat que Lucas pourra constater lui-même.
 3. Pour chaque exigence, écrire la vérification. Si elle ne peut pas être exécutée, la reformuler ou la signaler à Lucas.
 4. Après accord de Lucas, remplir `FEUILLE_DE_ROUTE.json` avec `passes: false` partout.
 5. Signaler à Lucas les points suivants : jalons de plus de 7 exigences, fiches non couvertes, exigences sans vérification.

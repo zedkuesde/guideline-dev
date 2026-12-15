@@ -1,45 +1,67 @@
 # guideline-dev
 
-Noyau de documents et skills pour cadrer et piloter un projet développé avec un agent de code. Né du constat suivant : les cahiers des charges deviennent illisibles, les mêmes règles sont réécrites partout, et l'agent construit des systèmes que personne n'avait demandés. Le rapport d'origine est dans `docs/POURQUOI.md`.
+Noyau de documents, skills, sous-agents et garde-fous pour cadrer et piloter un projet développé avec un agent de code. Né du constat suivant : les cahiers des charges deviennent illisibles, les mêmes règles sont réécrites partout, et l'agent construit des systèmes que personne n'avait demandés. Justification et sources : `docs/POURQUOI.md`.
 
 ## Contenu
 
-- `template/` : les documents à copier à la racine d'un nouveau projet.
-- `skills/` : quatre skills au format Codex (`SKILL.md`), à copier dans `.agents/skills/` du projet, ou à coller comme prompt dans n'importe quel assistant.
-- `prompts/` : prompts courts pour lancer ou reprendre un jalon avec l'agent de code.
-- `docs/POURQUOI.md` : justification des choix et sources.
+- `template/` : ce qui est copié dans un nouveau projet : les six fichiers du noyau, `plans/`, `scripts/verifier_perimetre.py` et `.codex/agents/` (sous-agents).
+- `skills/` : quatre skills au format Codex (`SKILL.md`), copiées dans `.agents/skills/` du projet, ou collées comme prompt dans n'importe quel assistant.
+- `prompts/` : prompts courts pour lancer ou reprendre un jalon.
+- `bootstrap.sh` : installe tout dans un projet sans rien écraser.
+- `docs/POURQUOI.md` : choix et sources.
+
+## Installer dans un projet
+
+```
+git clone https://github.com/zedkuesde/guideline-dev /tmp/guideline-dev
+/tmp/guideline-dev/bootstrap.sh /chemin/du/projet
+```
+
+Les fichiers déjà présents sont ignorés et listés. Un script ne consomme aucun jeton. Si tu préfères passer par Codex, prompt équivalent : « Clone zedkuesde/guideline-dev dans /tmp, lance bootstrap.sh vers ce dossier, résume ce qui a été copié ou ignoré, ne modifie rien d'autre. »
 
 ## Les six fichiers du noyau
 
 | Fichier | Rôle | Qui écrit | Qui décide |
 |---|---|---|---|
-| `AGENTS.md` | Commandes, tests, garde-fous, règles de travail | Lucas, ou l'IA propose et Lucas relit ligne à ligne | Lucas |
-| `PITCH.md` | Problème, MVP, hors-périmètre | L'IA rédige depuis la discussion | Lucas (appétit, MVP, hors-périmètre, base de comparaison) |
-| `CONTRATS.md` | Entrées, sorties, règles citées, exemple réel par fonction | L'IA rédige, Lucas fournit les exemples réels | Lucas valide |
-| `DECISIONS/` | Journal des décisions durables (une règle, un endroit) | L'IA propose, puis écrit après accord | Lucas confirme chaque entrée |
-| `FEUILLE_DE_ROUTE.json` | Exigences par jalon, toutes à `false` au départ | L'IA rédige | Lucas valide le contenu ; l'agent ne coche que `passes` |
-| `LIVRAISON.md` | Rapport d'une page en fin de jalon | L'agent de code | Lucas relit avant fusion |
+| `AGENTS.md` | Commandes, tests, garde-fous, règles d'arrêt, règles de travail | L'agent A propose (skill `rediger-agents-md`), Lucas relit ligne à ligne | Lucas |
+| `PITCH.md` | Problème, MVP, hors-périmètre | L'agent A rédige depuis la discussion | Lucas (appétit, MVP, hors-périmètre, base de comparaison) |
+| `CONTRATS.md` | Entrées, sorties, règles citées, exemple réel par fonction | L'agent A rédige, Lucas fournit les exemples réels | Lucas valide |
+| `DECISIONS/` | Journal des décisions durables (une règle, un endroit) | L'agent propose, puis écrit après accord | Lucas confirme chaque entrée |
+| `FEUILLE_DE_ROUTE.json` | Jalons, fiches touchées, exigences, toutes à `false` au départ | L'agent A rédige (skill `decouper-jalons`) | Lucas valide ; l'agent B ne coche que `passes` |
+| `LIVRAISON.md` | Rapport d'une page en fin de jalon | L'agent B | Lucas constate le résultat |
 
-Un septième élément est jetable : `plans/PLAN-*.md`, écrit avant chaque jalon, relu par Lucas, supprimé à la fusion.
+Plus un document jetable : `plans/PLAN-*.md`, écrit avant chaque jalon, supprimé à la fusion.
 
-## Deux agents, trois rôles
+## Qui fait quoi
 
-- Agent A (assistant de discussion) : cadre le projet et rédige le noyau avec les skills `cadrer-projet`, `rediger-agents-md` et `decouper-jalons`.
-- Agent B (agent de code, par exemple Codex) : réalise un jalon à la fois à partir des fichiers, lancé par `prompts/lancement-jalon.md`, et clôt avec `livrer-jalon`.
-- Lucas : décide, relit `PITCH.md`, `AGENTS.md` et `LIVRAISON.md`, valide chaque plan.
+| Étape | Outil | Résultat |
+|---|---|---|
+| Cadrage, découpage, `AGENTS.md` (une fois par projet) | Agent A, avec les skills | Fichiers du noyau dans le dépôt |
+| Lancement d'un jalon | Lucas, prompt court dans une session neuve de l'agent B | Session de l'agent B |
+| Plan | Agent B, puis `plan_checker` | `plans/PLAN-Jx.md` avec résumé et avis |
+| Validation du plan | Lucas (contrôle de portée, voir ci-dessous), éventuellement avec l'agent A | « validé » ou corrections |
+| Réalisation | Agent B, règles d'arrêt actives | Code, tests, commits sur une branche |
+| Vérification | Tests et `scripts/verifier_perimetre.py` (déterministes), puis `reviewer` | Sorties réelles et écarts |
+| Livraison | Agent B (skill `livrer-jalon`) | `LIVRAISON.md` |
+| Constat | Lucas, sur l'exemple réel | Fusion ou prompt de reprise |
 
-## Démarrer un projet
+## Ce que Lucas valide, et ce qu'il ne valide pas
 
-1. Copier le contenu de `template/` à la racine du projet, et `skills/` dans `.agents/skills/`.
-2. Avec l'agent A, lancer `cadrer-projet` (ou coller son contenu dans l'assistant) : il interroge Lucas et remplit `PITCH.md` et `CONTRATS.md`.
-3. Lancer `decouper-jalons` pour remplir `FEUILLE_DE_ROUTE.json`, puis `rediger-agents-md` pour `AGENTS.md`.
-4. Relire `PITCH.md` et `AGENTS.md` en entier. Résoudre tous les `[À TRANCHER]`.
-5. Un jalon par session : coller `prompts/lancement-jalon.md` dans une session neuve de l'agent B. Il lit le noyau, écrit un plan dans `plans/`, Lucas le valide, l'agent code une exigence à la fois. En cas de problème, `prompts/reprise-jalon.md`.
-6. En fin de jalon, skill `livrer-jalon` : `LIVRAISON.md`, décisions proposées, porte de compréhension. Lucas valide avant fusion.
+Lucas n'a pas à juger la conception technique d'un plan. Ce qu'il est le seul à pouvoir faire :
+1. Décider le pitch : problème, MVP, hors-périmètre, base de comparaison.
+2. Fournir les exemples réels et dire ce qu'est une bonne sortie.
+3. Contrôler la portée du plan, sans compétence technique : les fonctions du tableau sont celles attendues pour le jalon, `plan_checker` n'a aucun « non » ni « à vérifier » sans réponse, aucun grand élément nouveau n'apparaît.
+4. Constater le résultat en lançant la commande de « Comment le constater » sur l'exemple réel.
+
+La relecture technique est confiée à des contrôles déterministes (tests, script de périmètre) et à des relecteurs IA en session neuve. Ces relecteurs réduisent le risque sans le supprimer : ils restent un filtre. Brancher l'agent A (autre modèle) comme relecteur automatique est possible plus tard ; le constat sur exemple réel reste humain, parce qu'un agent qui juge son propre travail se déclare souvent satisfait à tort.
+
+## Règles d'arrêt (boucles test-échec)
+
+Elles sont dans `template/AGENTS.md`, avec des seuils de départ : diagnostic avant correction, arrêt après 2 corrections différentes du même échec ou 3 modifications consécutives sans changement, arrêt après 8 cycles par exigence, aucun test modifié pour passer, tests en mode court. Complément à faire du côté de l'outil : travailler sur une branche avec un commit propre au départ, pour pouvoir tout annuler. Les limites de tours ou de budget propres à Codex n'ont pas été vérifiées.
 
 ## Compatibilité
 
-- Les fichiers sont du Markdown et du JSON sans règle propre à un modèle. Le même noyau sert avec Codex, Claude ou un autre assistant.
+- Les fichiers sont du Markdown, du JSON et du TOML sans règle propre à un modèle, sauf les sous-agents (noms de modèles Codex dans `.codex/agents/`, à adapter).
 - Codex lit `AGENTS.md` nativement. Claude Code lit `AGENTS.md` en l'absence de `CLAUDE.md` ; sinon un `CLAUDE.md` d'une ligne `@AGENTS.md` suffit.
 - Garder `AGENTS.md` court : Codex plafonne par défaut la taille cumulée des fichiers d'instructions.
 
