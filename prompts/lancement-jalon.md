@@ -12,7 +12,7 @@ Jalon à réaliser : [J2]
 3. Fais vérifier le plan par le sous-agent plan_checker et colle son avis dans le plan.
 4. Arrête-toi et attends ma validation avant d'écrire du code.
 
-Après validation : traite une exigence à la fois, en respectant les règles d'arrêt d'AGENTS.md.
+Après validation : traite les exigences du jalon une par une, dans l'ordre, et enchaîne sans t'arrêter entre deux. Ne t'arrête qu'à une règle d'arrêt d'AGENTS.md, ou une fois toutes les exigences vérifiées (alors livrer-jalon).
 Termine avec la skill livrer-jalon (ou, à défaut, suis son déroulé et le modèle LIVRAISON.md), puis arrête-toi. Ne fusionne pas.
 ```
 

@@ -27,7 +27,7 @@ Fichier relu et validé par Lucas. Court par construction : n'y mettre que ce qu
 
 - Un seul jalon par session, sur une branche dédiée, avec un commit propre avant de commencer. Lire `PITCH.md`, `CONTRATS.md` et le jalon courant avant tout plan.
 - Écrire le plan dans `plans/`. Avant de coder, demander l'avis du sous-agent `plan_checker`, joindre son avis au plan, puis attendre la validation de Lucas.
-- Ne prendre qu'une exigence à la fois dans `FEUILLE_DE_ROUTE.json`.
+- Ne prendre qu'une exigence à la fois dans `FEUILLE_DE_ROUTE.json`, puis passer à la suivante sans s'arrêter, jusqu'à la fin du jalon (sauf règle d'arrêt).
 - Sous-agents de `.codex/agents/` : `plan_checker` avant de coder, `reviewer` en fin de jalon. Les autres seulement si Lucas le demande.
 
 ## Délégation à un sous-agent
