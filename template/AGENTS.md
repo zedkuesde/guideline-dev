@@ -26,6 +26,7 @@ Fichier relu et validé par Lucas. Court par construction : n'y mettre que ce qu
 ## Façon de travailler
 
 - Un seul jalon par session, sur une branche dédiée, avec un commit propre avant de commencer. Lire `PITCH.md`, `CONTRATS.md` et le jalon courant avant tout plan.
+- Si le dépôt n'a aucun commit ou si des fichiers du projet ne sont pas suivis : sans demander, fais un commit initial « Cadrage initial » de ces fichiers, en excluant `.env` et `.DS_Store` (ajoute-les à `.gitignore` s'ils n'y sont pas), puis crée la branche `codex/jx` du jalon. Montre ensuite à Lucas la liste des fichiers commités. Ne commite jamais `.env`. Ne pousse rien et ne fusionne jamais sans l'accord de Lucas.
 - Écrire le plan dans `plans/`. Avant de coder, demander l'avis du sous-agent `plan_checker` puis l'avis externe (`python3 scripts/revue_externe.py plan plans/PLAN-Jx.md`, autre famille de modèle), joindre les deux avis au plan, puis attendre la validation de Lucas.
 - Si `revue_externe.py` échoue (clé, crédits, réseau refusé), le dire à Lucas avec le message exact. Ne jamais simuler cet avis ni passer sans le signaler.
 - Ne prendre qu'une exigence à la fois dans `FEUILLE_DE_ROUTE.json`, puis passer à la suivante sans s'arrêter, jusqu'à la fin du jalon (sauf règle d'arrêt).
