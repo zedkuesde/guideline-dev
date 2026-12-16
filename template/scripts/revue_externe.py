@@ -7,6 +7,8 @@ Usage (depuis la racine du projet) :
   python3 scripts/revue_externe.py diff plans/PLAN-J1.md [branche_de_base]
 
 Configuration : fichier .env à la racine du projet (modèle : .env.example).
+Options : REVIEW_MODEL, REVIEW_MAX_CHARS (défaut 60000), REVIEW_MAX_TOKENS
+(défaut 8000), REVIEW_REASONING (défaut low, off pour désactiver).
 Ne modifie aucun fichier. Le texte lu est envoyé à OpenRouter : ne pas y
 mettre de secret ni de données personnelles.
 """
@@ -20,8 +22,6 @@ import urllib.request
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 URL = os.environ.get("OPENROUTER_URL", "https://openrouter.ai/api/v1/chat/completions")
-MAX_CHARS = 60_000
-MAX_TOKENS = int(os.environ.get("REVIEW_MAX_TOKENS", "8000"))
 
 CONSIGNES = {
     "cadrage": (
@@ -74,6 +74,17 @@ def charger_env():
             os.environ[cle] = valeur
 
 
+def entier_env(nom, defaut):
+    """Lit un entier dans l'environnement (après chargement de .env)."""
+    valeur = os.environ.get(nom, "")
+    if not valeur:
+        return defaut
+    try:
+        return int(valeur)
+    except ValueError:
+        erreur(f"{nom} doit être un nombre entier (valeur lue : {valeur}).", 2)
+
+
 def lire(chemin):
     fichier = pathlib.Path(chemin)
     if not fichier.is_absolute():
@@ -122,13 +133,13 @@ def construire(mode, args):
     return parts
 
 
-def appeler(modele, consigne, texte):
+def appeler(modele, consigne, texte, max_tokens):
     cle = os.environ.get("OPENROUTER_API_KEY", "")
     if not cle:
         erreur("clé absente : renseigner OPENROUTER_API_KEY dans .env (voir .env.example).", 2)
     requete_json = {
         "model": modele,
-        "max_tokens": MAX_TOKENS,
+        "max_tokens": max_tokens,
         "messages": [{"role": "system", "content": consigne},
                      {"role": "user", "content": texte}],
     }
@@ -155,20 +166,23 @@ def main():
         sys.exit(2)
     mode, args = sys.argv[1], sys.argv[2:]
     charger_env()
+    max_chars = entier_env("REVIEW_MAX_CHARS", 60_000)
+    max_tokens = entier_env("REVIEW_MAX_TOKENS", 8000)
     modele = os.environ.get("REVIEW_MODEL", "anthropic/claude-sonnet-5.5")
     texte = "\n\n".join(construire(mode, args))
-    if len(texte) > MAX_CHARS:
-        print(f"revue_externe : ATTENTION, texte tronqué ({len(texte)} > {MAX_CHARS} "
-              "caractères) : la revue est partielle.", file=sys.stderr)
-        texte = texte[:MAX_CHARS] + "\n[TEXTE TRONQUÉ]"
-    data = appeler(modele, CONSIGNES[mode], texte)
+    if len(texte) > max_chars:
+        print(f"revue_externe : ATTENTION, texte tronqué ({len(texte)} > {max_chars} "
+              "caractères) : la revue est partielle. Augmenter REVIEW_MAX_CHARS dans .env "
+              "ou réduire le jalon.", file=sys.stderr)
+        texte = texte[:max_chars] + "\n[TEXTE TRONQUÉ]"
+    data = appeler(modele, CONSIGNES[mode], texte, max_tokens)
     try:
         print(data["choices"][0]["message"]["content"])
     except (KeyError, IndexError, TypeError):
         erreur(f"réponse inattendue : {json.dumps(data)[:500]}")
     if data["choices"][0].get("finish_reason") == "length":
         print("revue_externe : ATTENTION, réponse coupée par la limite de tokens "
-              f"({MAX_TOKENS}). Relancer avec REVIEW_MAX_TOKENS plus grand dans .env.",
+              f"({max_tokens}). Relancer avec REVIEW_MAX_TOKENS plus grand dans .env.",
               file=sys.stderr)
     u = data.get("usage") or {}
     print(f"revue_externe : modèle={data.get('model', modele)} "
