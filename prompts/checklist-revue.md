@@ -12,7 +12,7 @@ Lire « Périmètre » et « Arrêts et blocages ». Question : y a-t-il un poin
 
 ## 3. Constater le résultat
 
-Lancer la commande ou le scénario de « Comment le constater » sur l'exemple réel. Comparer le résultat attendu et le résultat obtenu. Noter ce qui est vu, pas ce qui est supposé.
+Lancer la commande ou le scénario de « Comment le constater » sur l'exemple réel, puis chaque scénario de « À constater par Lucas » (l'agent ne les a pas lancés). Comparer le résultat attendu et le résultat obtenu. Noter ce qui est vu, pas ce qui est supposé. Dire ensuite à l'agent quelles exigences manuelles cocher.
 
 ## 4. Répondre à la porte de compréhension
 

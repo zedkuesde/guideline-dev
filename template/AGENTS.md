@@ -32,6 +32,15 @@ Fichier relu et validé par Lucas. Court par construction : n'y mettre que ce qu
 - Ne prendre qu'une exigence à la fois dans `FEUILLE_DE_ROUTE.json`, puis passer à la suivante sans s'arrêter, jusqu'à la fin du jalon (sauf règle d'arrêt).
 - Sous-agents de `.codex/agents/` : `plan_checker` avant de coder, `reviewer` en fin de jalon. Les autres seulement si Lucas le demande.
 
+## Vérifications manuelles
+
+Règle de départ, à ajuster après J1 (le coût réel en jetons n'est pas encore mesuré).
+
+- Ne pas piloter le navigateur ni analyser des captures d'écran : c'est coûteux en jetons. Ne lancer que les vérifications en console.
+- Une exigence dont la vérification est un scénario manuel (interface, clic, choix de dossier, bouton) n'est pas lancée : laisser `passes` à `false`, la lister dans « À constater par Lucas » de `LIVRAISON.md` avec les étapes exactes et le résultat attendu, puis passer à l'exigence suivante.
+- Ne cocher `passes` d'une exigence manuelle qu'après que Lucas a communiqué son constat. Ne jamais la cocher sur une supposition.
+- Si une exigence a une partie en console et une partie manuelle, lancer la partie console et laisser le reste à Lucas.
+
 ## Délégation à un sous-agent
 
 - Un sous-agent ne voit pas la conversation. Le message de délégation contient toujours : l'exigence (identifiant et phrase), les fichiers à lire, à modifier et à créer (en les distinguant : un fichier à créer n'existe pas encore), les contrats concernés, la commande de vérification exacte, et ce qui est interdit (autres fichiers, vrais fichiers de la plateforme).
@@ -52,7 +61,7 @@ Seuils de départ, à ajuster après les premiers jalons.
 
 ## Garde-fous
 
-- Toujours : lancer les tests avant de déclarer une exigence terminée ; mettre à jour `CONTRATS.md` si une entrée ou une sortie change.
+- Toujours : lancer les vérifications en console avant de déclarer une exigence terminée (une exigence manuelle reste « à constater par Lucas ») ; mettre à jour `CONTRATS.md` si une entrée ou une sortie change.
 - Demander d'abord : nouvelle dépendance, nouveau module ou sous-système absent de `PITCH.md` et de la feuille de route, changement d'une règle qui figure dans `DECISIONS/`, toute suppression de fichier ou de données.
 - Jamais : modifier le hors-périmètre de `PITCH.md`, fusionner ou pousser sur `main` sans validation de Lucas, lire, afficher ou modifier `.env`.
 
@@ -62,4 +71,4 @@ Seuils de départ, à ajuster après les premiers jalons.
 
 ## Fin de jalon
 
-Lancer `python3 scripts/verifier_perimetre.py plans/PLAN-Jx.md`, puis le sous-agent `reviewer` sur le diff et l'avis externe (`python3 scripts/revue_externe.py diff plans/PLAN-Jx.md`). Écrire `LIVRAISON.md` d'après le modèle (sorties réelles des vérifications, écarts, avis des deux relecteurs), mettre à jour `avancement.md` (statut, branche, PR, prochaine action) et s'arrêter. Lucas constate le résultat sur l'exemple réel avant toute fusion.
+Lancer `python3 scripts/verifier_perimetre.py plans/PLAN-Jx.md`, puis le sous-agent `reviewer` sur le diff et l'avis externe (`python3 scripts/revue_externe.py diff plans/PLAN-Jx.md`). Écrire `LIVRAISON.md` d'après le modèle (sorties réelles des vérifications, exigences à constater par Lucas, écarts, avis des deux relecteurs), mettre à jour `avancement.md` (statut, branche, PR, prochaine action) et s'arrêter. Lucas constate le résultat sur l'exemple réel avant toute fusion.

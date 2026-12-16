@@ -28,6 +28,14 @@ Coller la fin de la sortie réelle de chaque commande, pas un résumé.
 |---|---|---|
 | J1-01 | | |
 
+## À constater par Lucas
+
+Exigences dont la vérification est manuelle (interface, clic, choix de dossier). L'agent ne les lance pas : `passes` reste à `false` jusqu'au constat de Lucas. Écrire « aucune » s'il n'y en a pas.
+
+| Exigence | Étapes exactes | Résultat attendu | Constat de Lucas |
+|---|---|---|---|
+| J1-01 | | | |
+
 ## Périmètre
 
 - Sortie de `verifier_perimetre.py` : ...

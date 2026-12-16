@@ -14,7 +14,7 @@ Entrées : `PITCH.md` (MVP, hors-périmètre) et `CONTRATS.md` (fiches). Sortie 
 3. J1 : la tranche la plus fine qui traverse tout le MVP de bout en bout, avec des données réelles et sans soigner les cas limites. Elle sert à vérifier tôt que l'outil apporte de la valeur par rapport à « sans l'outil, je fais » (`PITCH.md`).
 4. Les jalons suivants ajoutent une capacité ou traitent des cas limites, dans l'ordre de leur valeur pour le MVP.
 5. Taille : de 3 à 7 exigences par jalon, réalisables en une session de l'agent. Au-delà, redécouper.
-6. Chaque exigence décrit un comportement, pas une tâche. Elle a une vérification exécutable (commande ou scénario exact) et renvoie à une fiche de `CONTRATS.md`.
+6. Chaque exigence décrit un comportement, pas une tâche. Elle a une vérification exacte et renvoie à une fiche de `CONTRATS.md`. Marquer chaque vérification « automatique » (commande lançable en console par l'agent) ou « manuelle » (interface, clic, choix de dossier : scénario exact en étapes, constaté par Lucas, jamais lancé par l'agent). Quand c'est possible, préférer une vérification automatique.
 7. Une fiche de `CONTRATS.md` doit être couverte par au moins une exigence. Une exigence sans fiche signale soit une fiche manquante, soit un élément hors-périmètre.
 8. Deux jalons qui touchent les mêmes fichiers ne se lancent pas en parallèle. Pour deux jalons en parallèle, vérifier que leurs fiches de contrats sont disjointes.
 9. Rien de ce qui figure dans le hors-périmètre de `PITCH.md` n'apparaît dans une exigence.
@@ -26,6 +26,6 @@ Entrées : `PITCH.md` (MVP, hors-périmètre) et `CONTRATS.md` (fiches). Sortie 
 2. Proposer J0, puis J1, puis les suivants. Présenter à Lucas, pour chaque jalon, une vue en deux parties :
    - un tableau des fonctions touchées (fiche, nom, entrées, sorties, nouvelle ou modifiée), construit à partir de `CONTRATS.md` sans le recopier dans un fichier ;
    - la carte de `CONTRATS.md` avec les fiches du jalon mises en évidence, et le résultat que Lucas pourra constater lui-même.
-3. Pour chaque exigence, écrire la vérification. Si elle ne peut pas être exécutée, la reformuler ou la signaler à Lucas.
+3. Pour chaque exigence, écrire la vérification et la marquer automatique ou manuelle. Si elle ne peut pas être exécutée, la reformuler ou la signaler à Lucas.
 4. Après accord de Lucas, remplir `FEUILLE_DE_ROUTE.json` avec `passes: false` partout.
-5. Signaler à Lucas les points suivants : jalons de plus de 7 exigences, fiches non couvertes, exigences sans vérification.
+5. Signaler à Lucas les points suivants : jalons de plus de 7 exigences, fiches non couvertes, exigences sans vérification, exigences uniquement manuelles.
