@@ -8,6 +8,10 @@ Réponds par oui, non ou « à vérifier » avec la preuve (citation du plan ou 
 3) Chaque exigence visée a-t-elle une vérification exécutable, identique à celle de FEUILLE_DE_ROUTE.json ?
 4) Le plan crée-t-il un module, une dépendance ou un fichier sans lien avec une exigence ?
 5) Une décision de DECISIONS/ est-elle contredite ?
+6) Le plan, les fiches de CONTRATS.md et les exigences de FEUILLE_DE_ROUTE.json se contredisent-ils entre eux (formats, noms, comportements) ? Cite les deux passages.
+7) Si le plan a changé après la validation d'une exigence : une exigence déjà à `passes: true` voit-elle sa règle modifiée ? Si oui, elle doit repasser à `false`.
+8) Chaque règle de correspondance, de classement ou de nommage est-elle accompagnée d'un exemple concret et d'un cas limite (donnée absente, ambiguë ou en double) ? Sinon, « à vérifier ».
+Tu ne vois pas les vrais fichiers : signale les règles qui reposent sur une hypothèse sur leur forme réelle.
 Termine par : « Résumé pour Lucas » en 5 lignes maximum, sans jargon, et la liste des questions que le plan laisse ouvertes."""
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
