@@ -3,7 +3,7 @@
     "Toutes les exigences commencent avec passes=false.",
     "Un agent ne modifie que le champ passes, uniquement après avoir exécuté la vérification indiquée et constaté son résultat.",
     "Ne jamais reformuler, supprimer ou ajouter une exigence sans validation de Lucas.",
-    "Une exigence par session. Toute exigence hors de ce fichier est hors-périmètre."
+    "Un jalon par session. Dans le jalon, traiter les exigences une par une, dans l'ordre. Toute exigence hors de ce fichier est hors-périmètre."
   ],
   "projet": "[nom du projet]",
   "jalons": [
