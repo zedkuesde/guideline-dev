@@ -72,9 +72,10 @@ python3 scripts/revue_externe.py plan plans/PLAN-J1.md
 python3 scripts/revue_externe.py diff plans/PLAN-J1.md [branche_de_base]
 ```
 
+- Fichiers envoyés : `PITCH.md`, `CONTRATS.md`, l'index et les fichiers de `DECISIONS/` (hors modèle 0000), puis la feuille de route (cadrage, plan) ou le plan et le diff git (diff).
 - Configuration : `.env` à la racine du projet (`OPENROUTER_API_KEY`, `REVIEW_MODEL`). Choisir un modèle d'une autre famille que l'agent de code, et copier son identifiant exact depuis openrouter.ai/models.
 - Bibliothèque standard seulement : pas de `pip`, donc pas de venv. Python 3.9 ou plus.
-- La sortie est plafonnée à 3000 tokens, ce qui évite l'erreur 402 d'OpenRouter quand le solde est faible. Les tokens et le coût sont affichés sur la sortie d'erreur.
+- La sortie est plafonnée à 8000 tokens par défaut (réglable avec `REVIEW_MAX_TOKENS` dans `.env`), avec un effort de réflexion faible (`REVIEW_REASONING`, mettre `off` pour ne pas l'envoyer). Les tokens de réflexion comptent dans la limite : un plafond trop bas peut couper la réponse, ce que le script signale. Les tokens et le coût sont affichés sur la sortie d'erreur.
 - Les fichiers lus sont envoyés à OpenRouter et au fournisseur du modèle : ne pas y mettre de secret ni de données personnelles. Fixer une limite de crédit sur la clé.
 - Si l'agent n'a pas le droit d'accéder au réseau, Lucas lance la commande lui-même et colle le résultat dans le plan.
 - C'est une hypothèse de travail : l'intérêt d'un relecteur d'une autre famille n'est pas mesuré ici (voir `docs/POURQUOI.md`).
