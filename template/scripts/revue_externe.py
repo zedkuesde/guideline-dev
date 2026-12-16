@@ -93,10 +93,19 @@ def diff_git(base):
     return "### DIFF\n" + r.stdout
 
 
+def decisions():
+    """Fichiers de décisions numérotés (le modèle 0000 est exclu)."""
+    dossier = RACINE / "DECISIONS"
+    if not dossier.is_dir():
+        return []
+    fichiers = sorted(f for f in dossier.glob("[0-9]*.md") if not f.name.startswith("0000-"))
+    return [lire(f.relative_to(RACINE).as_posix()) for f in fichiers]
+
+
 def construire(mode, args):
     socle = ["PITCH.md", "CONTRATS.md", "DECISIONS/README.md"]
     if mode == "cadrage":
-        return [lire(p) for p in socle + ["FEUILLE_DE_ROUTE.json"]]
+        return [lire(p) for p in socle] + decisions() + [lire("FEUILLE_DE_ROUTE.json")]
     if not args:
         erreur(f"le mode « {mode} » demande le chemin du plan (ex. plans/PLAN-J1.md).", 2)
     plan = args[0]
@@ -105,7 +114,7 @@ def construire(mode, args):
         plan_path = RACINE / plan
     if not plan_path.exists():
         erreur(f"plan introuvable : {plan}", 2)
-    parts = [lire(p) for p in socle] + [lire(plan_path)]
+    parts = [lire(p) for p in socle] + decisions() + [lire(plan_path)]
     if mode == "plan":
         parts.append(lire("FEUILLE_DE_ROUTE.json"))
     else:
