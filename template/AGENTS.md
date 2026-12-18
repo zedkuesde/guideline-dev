@@ -20,6 +20,7 @@ Fichier relu et validé par Lucas. Court par construction : n'y mettre que ce qu
 - `CONTRATS.md` : entrées, sorties et règles de chaque fonction ou module, avec un exemple réel.
 - `FEUILLE_DE_ROUTE.json` : exigences par jalon. Seul `passes` peut être modifié, et seulement après une vérification réellement exécutée.
 - `DECISIONS/` : décisions durables, indexées dans `DECISIONS/README.md`. Une règle métier n'existe qu'à cet endroit : ailleurs, on cite son identifiant (ex. D-0003), on ne la recopie pas.
+- `DESIGN.md` (s'il existe) : apparence de l'interface. À lire avant toute tâche d'interface. Ne pas ajouter de couleur, de police ou de composant qui n'y figure pas sans demander.
 - `plans/` : plans jetables, supprimés à la fusion.
 - `LIVRAISON.md` : rapport de fin de jalon, écrit pour Lucas.
 
@@ -40,6 +41,7 @@ Règle de départ, à ajuster après J1 (le coût réel en jetons n'est pas enco
 - Une exigence dont la vérification est un scénario manuel (interface, clic, choix de dossier, bouton) n'est pas lancée : laisser `passes` à `false`, la lister dans « À constater par Lucas » de `LIVRAISON.md` avec les étapes exactes et le résultat attendu, puis passer à l'exigence suivante.
 - Ne cocher `passes` d'une exigence manuelle qu'après que Lucas a communiqué son constat. Ne jamais la cocher sur une supposition.
 - Si une exigence a une partie en console et une partie manuelle, lancer la partie console et laisser le reste à Lucas.
+- Apparence : Lucas regarde le rendu et envoie des captures de ce qui ne va pas. Corriger d'après ces captures, sans ouvrir le navigateur. Si l'outil doit s'ouvrir sur un téléphone, le serveur local écoute sur le réseau, et le plan indique l'adresse et le port.
 
 ## Délégation à un sous-agent
 

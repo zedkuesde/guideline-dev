@@ -30,6 +30,13 @@ Les grandes pièces et la façon dont elles se parlent. Le détail entrées/sort
 
 - [DÉDUIT, À VALIDER] ...
 
+## Interface (seulement si le projet en a une)
+
+Supprimer cette section sinon. Le détail du rendu va dans `DESIGN.md`.
+
+- [À TRANCHER] Où l'outil est utilisé : ordinateur, iPhone, ou les deux. Si iPhone : le serveur local doit écouter sur le réseau, et le plan indique l'adresse et le port.
+- [À TRANCHER] Référence visuelle (application ou capture) : facultative. Sans référence, `cadrer-projet` pose des questions de goût.
+
 ## Pièges connus
 
 Points où l'agent risque de s'enliser (cas limites, formats de fichiers, appels externes).

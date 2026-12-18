@@ -19,6 +19,7 @@ Entrées : `PITCH.md` (MVP, hors-périmètre) et `CONTRATS.md` (fiches). Sortie 
 8. Deux jalons qui touchent les mêmes fichiers ne se lancent pas en parallèle. Pour deux jalons en parallèle, vérifier que leurs fiches de contrats sont disjointes.
 9. Rien de ce qui figure dans le hors-périmètre de `PITCH.md` n'apparaît dans une exigence.
 10. Chaque jalon liste ses fiches dans le champ `contrats` de `FEUILLE_DE_ROUTE.json`. C'est ce qui permet de savoir, avant de lancer, quelles fonctions il touche.
+11. Si le projet a une interface : le premier jalon fonctionnel reste sans mise en forme soignée (règle 3). Prévoir ensuite un jalon visuel dédié, qui applique `DESIGN.md` écran par écran, avant d'ajouter de nouvelles capacités. Ses exigences d'apparence sont des vérifications manuelles (Lucas regarde et envoie des captures de ce qui ne va pas). Les parties vérifiables en console (feuille de style chargée, éléments présents) restent automatiques.
 
 ## Déroulé
 
